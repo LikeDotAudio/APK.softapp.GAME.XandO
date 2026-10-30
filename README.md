@@ -117,3 +117,7 @@ Present tense:
   dependency.
 - `archive/` is ~53 MB and the root `.dockerignore` does not exclude it, so it rides into every
   image build context that copies `PODS/POD.THIN/Softapps`.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->

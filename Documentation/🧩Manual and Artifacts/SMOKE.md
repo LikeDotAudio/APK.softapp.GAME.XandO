@@ -13,4 +13,4 @@ Is `GAME.XandO` deployed? Written by `.apk.scripts/smoke.py` from the module's o
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/GAMES/GAME.XandO`
 
-<!-- smoke:sig 84ef07f4ca83 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig a88c6e6e8efa since 2026-10-30 12:51 EDT -->

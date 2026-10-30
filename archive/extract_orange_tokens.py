@@ -78,5 +78,9 @@ def process_uploaded_image(image_path, output_dir):
     print(f"Extracted {tile_count} tokens.")
 
 if __name__ == '__main__':
-    image_path = "/home/anthony/.gemini/antigravity-cli/brain/528a82bd-7356-473d-8f09-a4651493fdd5/uploaded_media_1783105755121.png"
-    process_uploaded_image(image_path, "parsed_tokens_orange")
+    # The scan to read is an argument, not a path into one machine's home
+    # directory (it used to name a file under ~/.gemini that exists nowhere else).
+    import sys
+    if len(sys.argv) not in (2, 3):
+        sys.exit("usage: python3 extract_orange_tokens.py <scan.png> [output_dir=parsed_tokens_orange]")
+    process_uploaded_image(sys.argv[1], sys.argv[2] if len(sys.argv) == 3 else "parsed_tokens_orange")

@@ -5,8 +5,11 @@
 Thresholds in HSV rather than RGB because the tokens were drawn in highlighter
 on white and the scan's lighting varies across the sheet -- hue survives that,
 channel ratios do not. Contours above the area floor become one BGRA crop each,
-classified X or O by fill ratio and written under `<output_dir>/X`, `/O` or
-`/uncategorized`.
+classified by which half of the sheet the crop's centre sits in -- X on the
+left, O on the right, as the source sheet was laid out -- and written under
+`<output_dir>/X` or `/O`. (`/uncategorized` is created but nothing lands in it.)
+
+    python3 extract_orange_tokens.py <scan.png> [output_dir]
 
 MUST NOT be pointed at an output directory holding anything else: the first act
 of a run is `shutil.rmtree(output_dir)`.

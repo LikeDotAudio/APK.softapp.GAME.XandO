@@ -11,6 +11,7 @@
 | **Served path** | `APK:Softapps/GAMES/GAME.XandO/index.html` |
 | **On disk** | `PODS/POD.THIN/Softapps/GAMES/GAME.XandO/` (its own git repo, a submodule of the Softapps tree) |
 | **Code** | `index.html` (the game); `fix_images.py` and `archive/*.py` (one-off asset tools, Python + OpenCV) |
+| **Wiki** | [Documentation/README.md](Documentation/README.md) — principles, architecture, delivery |
 
 ---
 
@@ -44,14 +45,15 @@ the game and nothing calls them. They need Python 3 with `opencv-python`, `numpy
 | Script | Reads | Writes | Notes |
 |---|---|---|---|
 | `archive/parse_tokens.py` | `RAW token/*.jpg` (run from `archive/`) | `parsed_tokens/{X,O,card,uncategorized}/tile_*.png` | First batch pass over the ten raw scans. **Deletes its output folder first.** |
-| `archive/extract_orange_tokens.py` | one image, path hard-coded in `__main__` | `parsed_tokens_orange/{X,O}/new_token_*.png` | Keys on orange ink in HSV; sorts X/O by which half of the sheet a token sits in. **Deletes its output folder first.** |
+| `archive/extract_orange_tokens.py` | the scan named as its first argument (`<scan.png> [output_dir]`) | `parsed_tokens_orange/{X,O}/new_token_*.png` | Keys on orange ink in HSV; sorts X/O by which half of the sheet a token sits in. **Deletes its output folder first.** |
 | `fix_images.py` | `new_token_*.png` in the current directory | the same files, in place | Closes the alpha holes the orange key punched where strokes cross a token (15 px elliptical close). Run once only. |
 | `archive/analyze_board.py` | `new_playing_card.png` in the current directory | stdout only | Canny + Hough line finder; prints the grid rules. |
 
 `archive/` also holds the raw scans (`RAW token/`, ~15 MB), every intermediate tile set
 (`parsed_tokens/` ~35 MB, `parsed_tokens_orange/`, `parsed_tokens_new/`), and photos
 (`blue_board.jpg`, `child_board*.jpg`, `collage.jpg`, `test_*.jpg`) that no script in the repo
-reads or writes. `archive/new_playing_card.png` is byte-identical to the shipped board.
+reads or writes. `archive/new_playing_card.png` is byte-identical to the shipped board. The monorepo's
+root `.dockerignore` keeps `archive/` out of every image build context.
 
 ---
 
@@ -61,10 +63,9 @@ No build step: open `index.html` in a browser, or serve the folder
 (`python3 -m http.server 8000`, then `http://localhost:8000/index.html`). The PNGs must sit
 beside `index.html`.
 
-In the bench the page is served from the images that bake `PODS/POD.THIN/Softapps`
-(`WEB.Frontend-Assets` and the Storage-Portal on :8080); an edit reaches them only after
-`PODS/POD.manager/MANAGER.Docktor/K8/up-stack.sh WEB.Frontend-Assets` and
-`… up-stack.sh DATABASE.server.SQL`.
+In the bench the page is served from the web-static image (`WEB.Frontend-Assets`); an edit
+reaches it only after `PODS/POD.manager/MANAGER.Docktor/K8/up-stack.sh WEB.Frontend-Assets`. See
+[Delivery](Documentation/🌍Publishing/DELIVERY.md).
 
 To re-measure the board (read-only):
 
@@ -104,19 +105,12 @@ What this app actually does, in the ecosystem's vocabulary
 
 Present tense:
 
-- `archive/extract_orange_tokens.py`'s docstring says tokens are "classified X or O by fill ratio"
-  and written to `/uncategorized` too; the code classifies by which half of the image a token's
-  centre falls in and never writes to `uncategorized`.
-- `archive/extract_orange_tokens.py` `__main__` hard-codes its input as
-  `/home/anthony/.gemini/antigravity-cli/brain/…/uploaded_media_1783105755121.png`, a file
-  outside the repo; the source image for the shipped tokens is not in `archive/`.
+- The source scan for the shipped tokens is not in `archive/`.
 - `index.html` fixes the board at 450×607 px with `body { overflow: hidden }`, so on a viewport
   narrower than ~470 px the board is clipped — Soft Apps golden rule 6 (no hard-coded pixel
   layout) is not followed.
 - `index.html` loads the Outfit font from `fonts.googleapis.com`, the page's one external
   dependency.
-- `archive/` is ~53 MB and the root `.dockerignore` does not exclude it, so it rides into every
-  image build context that copies `PODS/POD.THIN/Softapps`.
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

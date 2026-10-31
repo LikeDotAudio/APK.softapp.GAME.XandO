@@ -1,0 +1,5 @@
+# The offline asset tools only (fix_images.py, tools/*.py). The game itself is a
+# static page and needs none of this. Install: python3 -m pip install -r requirements.txt
+opencv-python>=4.5
+numpy>=1.21
+Pillow>=9.0

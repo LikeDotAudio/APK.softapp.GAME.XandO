@@ -1,0 +1,5 @@
+# The source scans and intermediate tiles were taken out of the tree on
+# 2026-10-30 (audit, LOOSE packaging): restore them with
+#   git checkout ba236a95e7a0da20740cb65c06008b939a2c8c66 -- archive
+# and they stay local. Never commit them back; the served tree is what ships.
+/archive/

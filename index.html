@@ -321,18 +321,22 @@
             checkWin();
         }
 
-        function checkWin() {
-            let roundWon = false;
-            let winningCells = [];
-
-            for (let i = 0; i < winningConditions.length; i++) {
-                const [a, b, c] = winningConditions[i];
-                if (gameState[a] && gameState[a] === gameState[b] && gameState[a] === gameState[c]) {
-                    roundWon = true;
-                    winningCells = [a, b, c];
-                    break;
-                }
+        /* THE RULES, pure: a board is nine strings ('X', 'O' or ''). findWin
+           returns the winning line's three cells, or null; isDraw is a full
+           board with no line. test/rules.test.js runs these out of this script. */
+        function findWin(state) {
+            for (const [a, b, c] of winningConditions) {
+                if (state[a] && state[a] === state[b] && state[a] === state[c]) return [a, b, c];
             }
+            return null;
+        }
+        function isDraw(state) {
+            return !findWin(state) && !state.includes("");
+        }
+
+        function checkWin() {
+            const winningCells = findWin(gameState) || [];
+            const roundWon = winningCells.length === 3;
 
             if (roundWon) {
                 statusElement.innerHTML = `Player ${currentPlayer} Wins! 🎉`;
@@ -351,8 +355,7 @@
                 return;
             }
 
-            let roundDraw = !gameState.includes("");
-            if (roundDraw) {
+            if (isDraw(gameState)) {
                 statusElement.innerHTML = "It's a Draw!";
                 gameActive = false;
                 resetBtn.classList.add('visible');

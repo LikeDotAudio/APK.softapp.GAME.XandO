@@ -4,10 +4,10 @@ How `GAME.XandO` is built, checked and shipped, and where it lands.
 
 ## Build and check
 
-There is no build: `index.html`, the board and token PNGs and `display.json` are served as they sit in the repo. There is no CI workflow and no test suite in this repo. The check used on 2026-10-30 was a scripted headless-Chrome run (Chrome DevTools Protocol) of the page, asserting on the DOM and on page errors:
+There is no build: `index.html`, the board and token PNGs and `display.json` are served as they sit in the repo. There is no CI workflow; the unit tests are `node --test` in this folder (`test/rules.test.js`). The check used on 2026-10-30 was a scripted headless-Chrome run (Chrome DevTools Protocol) of the page, asserting on the DOM and on page errors:
 
 * a five-move X win shows `Player X Wins! 🎉` with three winning cells and no page errors;
-* `python3 archive/analyze_board.py` prints the grid rules; `python3 archive/extract_orange_tokens.py` with no argument prints its usage and exits 1.
+* `python3 tools/analyze_board.py` prints the grid rules; `python3 tools/extract_orange_tokens.py` with no argument prints its usage and exits 1.
 
 ## Where it lands
 
@@ -19,6 +19,16 @@ There is no public live URL: no workflow publishes this repo to a site.
 
 ## Not automated
 
-* No tests and no CI: the headless-Chrome check above is run by hand.
+* No CI: `node --test` and the headless-Chrome check above are run by hand.
 * Pushing, bumping the parent pointers and rebuilding the web-static image are manual steps.
-* `archive/` and the `.py` tools are not in any image: the monorepo's `.dockerignore` excludes `PODS/POD.THIN/Softapps/GAMES/GAME.XandO/archive` and `PODS/POD.THIN/Softapps/**/*.py`.
+* The `.py` tools are not in any image (`PODS/POD.THIN/Softapps/**/*.py` in the monorepo's `.dockerignore`). The scans are not in the tree at all (below).
+
+## Delivered from the 2026-10-30 audit
+
+GAME.XandO is a softapp tile in the APK:OS Launch Pad (Games → Board), served from the web-static image.
+
+- **Source scans out of the served tree** — `archive/` (~54 MB: raw scans, intermediate tiles, photos) removed from the tip with `git rm`, history untouched; the three tools moved to `tools/`. Reversible: `git checkout ba236a95e7a0 -- archive`; `.gitignore` keeps `/archive/` local. The repo's working tree went from ~54 MB to ~1.5 MB, so what this repo tracks is what web-static serves and packaging no longer rests on the parent's `.dockerignore` (its `GAME.XandO/archive` line is now harmless belt-and-braces). Docs (README, ARCHITECTURE, PRINCIPLES "Keep the provenance") updated.
+- **Duplicate board image gone** — `archive/new_playing_card.png` (byte-identical to the root copy) left with `archive/`; `index.html` reads the one root `new_playing_card.png` (the test checks it exists).
+- **`requirements.txt` for the asset tools** — `opencv-python`, `numpy`, `Pillow`; `python3 -m py_compile fix_images.py tools/*.py` passes.
+- **Win/draw rules extracted and tested** — `findWin(state)` and `isDraw(state)` in `index.html` (the page stays one file); `checkWin()` applies them. `test/rules.test.js` (`node --test`, 5 cases): all eight lines for X and O, non-wins, draw, a full board with a line, every named image present. 5/5 pass.
+- **Manifest `topic`** — Kept by design: it is the shell's window address (OsApi `server.py` default, desktop topic chip), not a bus promise; README and ARCHITECTURE.md say so.

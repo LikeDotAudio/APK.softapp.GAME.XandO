@@ -7,7 +7,7 @@ no input path and no output path: run it from the folder holding the tokens.
 
 THE CONSTRAINT THAT SHAPED THIS: the ink cannot be recovered by re-thresholding
 the original scan, because these PNGs are already the output of
-`archive/extract_orange_tokens.py` -- which keyed on orange and so punched alpha
+`tools/extract_orange_tokens.py` -- which keyed on orange and so punched alpha
 to 0 wherever a stroke was drawn, the strokes not being orange. The colour data
 survived that pass; the alpha did not. So the alpha is REPAIRED from what is
 left: dark pixels are re-opaqued, and the result is closed morphologically to

@@ -32,3 +32,6 @@ GAME.XandO is a softapp tile in the APK:OS Launch Pad (Games → Board), served 
 - **`requirements.txt` for the asset tools** — `opencv-python`, `numpy`, `Pillow`; `python3 -m py_compile fix_images.py tools/*.py` passes.
 - **Win/draw rules extracted and tested** — `findWin(state)` and `isDraw(state)` in `index.html` (the page stays one file); `checkWin()` applies them. `test/rules.test.js` (`node --test`, 5 cases): all eight lines for X and O, non-wins, draw, a full board with a line, every named image present. 5/5 pass.
 - **Manifest `topic`** — Kept by design: it is the shell's window address (OsApi `server.py` default, desktop topic chip), not a bus promise; README and ARCHITECTURE.md say so.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.

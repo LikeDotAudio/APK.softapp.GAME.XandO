@@ -250,7 +250,12 @@
         </div>
     </div>
 
+    <!-- THE ONE SOFTAPP CLIENT (vendored): the ? help panel (F1) and the
+         what-happened / why / do-this card when a token image is missing. -->
+    <script src="vendor/apk-contracts/apk-contracts.global.js"></script>
+    <script src="vendor/apk-softapp/apk-softapp.js"></script>
     <script>
+        const SDK = typeof window !== 'undefined' ? window.APKSoftapp : undefined;
         // Parsed tokens available to use
         const xImages = [
             "./new_token_0000.png",
@@ -316,6 +321,15 @@
             const img = document.createElement('img');
             img.src = imgPath;
             img.alt = currentPlayer;
+            /* A missing token used to leave a cell that looked empty but was
+               taken. Show the letter instead, and say which file is missing. */
+            const player = currentPlayer;
+            img.onerror = () => {
+                img.remove();
+                cell.textContent = player;
+                if (SDK) SDK.showProblem('http_not_found', { subject: 'Tic-Tac-Toe token', detail: imgPath + ' did not load; the cell shows ' + player + ' instead.',
+                    fix: ['The token PNGs (new_token_0000.png … new_token_0008.png) sit beside index.html in GAME.XandO; restore any that are missing.'] });
+            };
             cell.appendChild(img);
 
             checkWin();
@@ -380,6 +394,23 @@
 
         resetBtn.addEventListener('click', resetGame);
         
+        /* What the page takes in, puts out and lets you do: the ? button (F1). */
+        if (SDK && SDK.describe) SDK.describe({
+            name: 'Tic-Tac-Toe',
+            does: 'Two players on one screen take turns; each mark is a random scanned hand-drawn token on a photographed card.',
+            inputs: [
+                { name: 'Token images', from: 'new_token_0000-0008.png (X even, O odd) and new_playing_card.png beside the page', kind: 'file' },
+            ],
+            outputs: [
+                { name: 'Board and status', to: 'whose turn, the winner (winning line lit) or a draw; nothing is saved' },
+            ],
+            controls: [
+                { name: 'Board cell', how: 'click / tap an empty cell to place the current player\'s mark; X goes first' },
+                { name: 'Play Again', how: 'appears when the game ends: clears the board, X to start' },
+            ],
+            problems: ['http_not_found'],
+        });
+
         // Start Game
         initBoard();
     </script>

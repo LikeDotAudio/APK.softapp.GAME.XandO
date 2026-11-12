@@ -33,5 +33,14 @@ GAME.XandO is a softapp tile in the APK:OS Launch Pad (Games → Board), served 
 - **Win/draw rules extracted and tested** — `findWin(state)` and `isDraw(state)` in `index.html` (the page stays one file); `checkWin()` applies them. `test/rules.test.js` (`node --test`, 5 cases): all eight lines for X and O, non-wins, draw, a full board with a line, every named image present. 5/5 pass.
 - **Manifest `topic`** — Kept by design: it is the shell's window address (OsApi `server.py` default, desktop topic chip), not a bus promise; README and ARCHITECTURE.md say so.
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`9f39ab6`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`4b01b63`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`84949eb`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`c515317`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.

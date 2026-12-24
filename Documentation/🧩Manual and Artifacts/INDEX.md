@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — Tic-Tac-Toe |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.GAME.XandO — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — GAME.XandO |
 <!-- /wiki:index -->

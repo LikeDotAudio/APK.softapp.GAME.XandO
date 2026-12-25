@@ -20,3 +20,20 @@ No bus topic. One external request: Google Fonts (`index.html:8`).
 ## Launcher manifest
 
 `display.json`: id `Games_XandO`, group `Games`, sub-group `Board`, `kind: web`, `class: artifact`, topic `APK.audio/Gui/Display/Games_XandO` (the window address; the page publishes nothing on it).
+
+## Tool inputs and outputs
+
+| Tool | Reads | Writes | Kept at |
+|---|---|---|---|
+| `tools/extract_orange_tokens.py <scan.png> [output_dir]` | one scan; default folder `parsed_tokens_orange` | `X/`, `O/`, `uncategorized/` with `new_token_NNNN.png` | `tools/extract_orange_tokens.py:87` |
+| `tools/parse_tokens.py` (no arguments) | `RAW token/*.jpg` | `parsed_tokens/{X,O,card,uncategorized}/tile_NNNN.png` | `tools/parse_tokens.py:108` |
+| `tools/analyze_board.py` | `new_playing_card.png` | standard output only | `tools/analyze_board.py:18` |
+| `fix_images.py` | `new_token_*.png` in the current folder | the same files | `fix_images.py:26` |
+
+The source scans are in `/archive/`, which git ignores (`.gitignore:5`).
+
+## Audit coverage
+
+Read in full: `index.html` (without its style sheet), `display.json`, `fix_images.py`, the three files in `tools/`, `requirements.txt`, `.gitignore`, `test/rules.test.js`.
+
+Not read: the style sheet in `index.html`, the pictures, the vendored code in `vendor/`, `README.md` and the other pages in `Documentation/`.
